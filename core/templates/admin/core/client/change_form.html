@@ -1,0 +1,12 @@
+{% extends "admin/change_form.html" %}
+
+{% block object-tools-items %}
+  {% if original %}
+    <li>
+      <a class="button" href="{% url 'admin:core_client_extend' original.pk %}">
+        ➕ Verleng 3 maanden
+      </a>
+    </li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

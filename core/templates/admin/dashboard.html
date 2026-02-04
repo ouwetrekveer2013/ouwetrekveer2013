@@ -1,0 +1,93 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+  
+  <p><strong>Periode:</strong> {{ today|date:"d-m-Y" }} t/m {{ horizon|date:"d-m-Y" }}</p>
+
+  <h2>Open notificaties (t/m komende 30 dagen, incl. overdue)</h2>
+  {% if pending_notifications %}
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Trigger</th>
+          <th>Type</th>
+          <th>Cliënt</th>
+          <th>Traject</th>
+          <th>Opdrachtgever</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for n in pending_notifications %}
+          <tr>
+            <td>{{ n.trigger_date|date:"d-m-Y" }}</td>
+            <td>{{ n.get_type_display }}</td>
+
+            <td>
+              {% if n.client %}
+                <a href="/admin/core/client/{{ n.client.id }}/change/">{{ n.client.naam }}</a>
+                <span style="color:#666;">(WIA)</span>
+              {% else %}
+                <a href="/admin/core/client/{{ n.traject.client.id }}/change/">{{ n.traject.client.naam }}</a>
+              {% endif %}
+            </td>
+
+            <td>
+              {% if n.traject %}
+                <a href="/admin/core/traject/{{ n.traject.id }}/change/">T{{ n.traject.sequence }}</a>
+              {% else %}
+                <span style="color:#666;">—</span>
+              {% endif %}
+            </td>
+
+            <td>
+              {% if n.client %}
+                {{ n.client.opdrachtgever.naam }}
+              {% else %}
+                {{ n.traject.opdrachtgever.naam }}
+              {% endif %}
+            </td>
+
+            <td>{{ n.get_status_display }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Geen open notificaties t/m de komende 30 dagen.</p>
+  {% endif %}
+
+  <hr style="margin: 18px 0;" />
+
+  <h2>Trajecten die binnen 30 dagen eindigen</h2>
+  {% if ending_soon %}
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Einddatum</th>
+          <th>Cliënt</th>
+          <th>Traject</th>
+          <th>Opdrachtgever</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in ending_soon %}
+          <tr>
+            <td>{{ t.einddatum_traject|date:"d-m-Y" }}</td>
+            <td>
+              <a href="/admin/core/client/{{ t.client.id }}/change/">{{ t.client.naam }}</a>
+            </td>
+            <td>
+              <a href="/admin/core/traject/{{ t.id }}/change/">T{{ t.sequence }}</a>
+            </td>
+            <td>{{ t.opdrachtgever.naam }}</td>
+            <td>{{ t.get_status_traject_display }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Geen trajecten eindigen binnen 30 dagen.</p>
+  {% endif %}
+{% endblock %}

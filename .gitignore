@@ -1,0 +1,20 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite3
+*.sqlite3-journal
+
+# Virtualenv
+.venv/
+
+# Django uploads / local media
+media/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Static (optioneel - afhankelijk van jouw setup)
+staticfiles/

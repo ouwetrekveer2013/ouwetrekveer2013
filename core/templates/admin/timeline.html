@@ -1,0 +1,49 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+  <h1>Trajectenoverzicht</h1>
+  <p><strong>Periode:</strong> {{ start|date:"d-m-Y" }} t/m {{ end|date:"d-m-Y" }}</p>
+
+  <h2>Trajecten</h2>
+
+  <div style="display:grid; grid-template-columns: 320px 1fr; gap: 12px; align-items:end; margin-bottom: 8px;">
+    <div></div>
+    <div style="position:relative; border: 1px solid #eee; border-radius: 8px; padding: 10px; overflow:hidden;">
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:#666;">
+        {% for m in month_labels %}
+          <span>{{ m|date:"M Y" }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap: 10px;">
+    {% for r in rows %}
+      <div style="display:grid; grid-template-columns: 320px 1fr; gap: 12px; align-items:center;">
+        <div style="font-size: 13px;">
+          <div>
+            <a href="/admin/core/traject/{{ r.traject_id }}/change/"><strong>{{ r.label }}</strong></a>
+          </div>
+          <div style="font-size: 12px; color:#666;">
+            {{ r.opdrachtgever }} · {{ r.start|date:"d-m-Y" }} → {{ r.eind|date:"d-m-Y" }}
+          </div>
+        </div>
+
+        <div style="position:relative; height: 34px; border: 1px solid #eee; border-radius: 8px; overflow:hidden; background: #fafafa;">
+          <div style="
+              position:absolute;
+              left: {{ r.left_pct }}%;
+              width: {{ r.width_pct }}%;
+              top: 6px;
+              height: 22px;
+              background: {{ r.color }};
+              border-radius: 8px;
+              box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+          " title="{{ r.opdrachtgever }}: {{ r.start|date:'d-m-Y' }} → {{ r.eind|date:'d-m-Y' }}"></div>
+        </div>
+      </div>
+    {% empty %}
+      <p>Geen trajecten met start- en einddatum binnen dit venster.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
