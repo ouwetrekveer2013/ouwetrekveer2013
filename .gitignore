@@ -20,3 +20,5 @@ Thumbs.db
 staticfiles/
 
 Add-Content .gitignore "`nbackups/`n.venv/`n__pycache__/`n*.pyc`n"
+backups/
+.venv/
