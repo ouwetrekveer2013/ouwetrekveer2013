@@ -18,3 +18,5 @@ Thumbs.db
 
 # Static (optioneel - afhankelijk van jouw setup)
 staticfiles/
+
+Add-Content .gitignore "`nbackups/`n.venv/`n__pycache__/`n*.pyc`n"
